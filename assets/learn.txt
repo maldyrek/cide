@@ -1,0 +1,100 @@
+What is C§Czym jest C§C is a compiled language: a compiler turns your text into a program.§C to język kompilowany: kompilator zamienia tekst w program.§puts("I am learning C");§0
+The main function§Funkcja main§Every program starts in main. return 0 means success.§Każdy program zaczyna się w main. return 0 oznacza sukces.§!int main(void) { return 0; }§0
+Including headers§Dołączanie nagłówków§#include adds declarations, e.g. stdio.h for input and output.§#include dodaje deklaracje, np. stdio.h do wejścia i wyjścia.§puts("stdio.h is included");§0
+Comments§Komentarze§The compiler ignores // and /* */ comments.§Kompilator pomija komentarze // oraz /* */.§/* block */ puts("ok"); // line§0
+Semicolons and blocks§Średniki i bloki§Statements end with ; and braces group them.§Instrukcje kończą się ; a klamry je grupują.§{ puts("a"); puts("b"); }§0
+printf§printf§printf prints formatted text. \n starts a new line.§printf wypisuje sformatowany tekst. \n to nowa linia.§printf("Hello\n");§0
+Variables§Zmienne§A variable is a named place for a value. Declare its type first.§Zmienna to nazwane miejsce na wartość. Najpierw podaj typ.§int age = 20; printf("%d\n", age);§0
+int§int§int holds whole numbers. Print it with %d.§int przechowuje liczby całkowite. Wypisuj przez %d.§int a = -7; printf("%d\n", a);§0
+float and double§float i double§They hold fractions. double is more precise.§Przechowują ułamki. double jest dokładniejszy.§double x = 3.14; printf("%.2f\n", x);§0
+char§char§char holds one character in single quotes.§char przechowuje jeden znak w apostrofach.§char c = 'A'; printf("%c = %d\n", c, c);§0
+Constants§Stałe§const marks a value that must not change.§const oznacza wartość, której nie wolno zmieniać.§const int DAYS = 7; printf("%d\n", DAYS);§0
+sizeof§sizeof§sizeof gives the size in bytes.§sizeof zwraca rozmiar w bajtach.§printf("%zu\n", sizeof(int));§0
+scanf§scanf§scanf reads input. Pass the address with & and check the result.§scanf czyta dane. Podaj adres przez & i sprawdź wynik.§int n; if (scanf("%d", &n) == 1) printf("%d\n", n);§0
+Arithmetic§Działania§Use + - * / for calculations.§Do obliczeń służą + - * /.§printf("%d\n", 2 + 3 * 4);§1
+Division and remainder§Dzielenie i reszta§Integer division drops the fraction. % gives the remainder.§Dzielenie całkowite obcina ułamek. % daje resztę.§printf("%d %d\n", 7 / 2, 7 % 2);§1
+Type casting§Rzutowanie§(double) converts a value to another type.§(double) zamienia wartość na inny typ.§printf("%.1f\n", (double)7 / 2);§1
+Increment§Inkrementacja§++ adds one and -- subtracts one.§++ dodaje jeden, a -- odejmuje jeden.§int i = 5; i++; printf("%d\n", i);§1
+Comparisons§Porównania§== != < > <= >= give 1 (true) or 0 (false).§== != < > <= >= dają 1 (prawda) lub 0 (fałsz).§printf("%d\n", 3 > 2);§1
+Logical operators§Operatory logiczne§&& is and, || is or, ! is not.§&& to „i”, || to „lub”, ! to „nie”.§printf("%d\n", 1 && !0);§1
+if§if§if runs code only when the condition is true.§if wykonuje kod tylko, gdy warunek jest prawdziwy.§int t = 5; if (t > 0) puts("plus");§1
+else if§else if§else handles the other cases.§else obsługuje pozostałe przypadki.§int n = 0; if (n > 0) puts("+"); else if (n < 0) puts("-"); else puts("0");§1
+switch§switch§switch picks a case. break stops falling through.§switch wybiera przypadek. break przerywa przechodzenie dalej.§int k = 2; switch (k) { case 2: puts("two"); break; default: puts("?"); }§1
+Ternary operator§Operator warunkowy§a ? b : c is a short if.§a ? b : c to skrócony if.§int n = 4; puts(n % 2 ? "odd" : "even");§1
+while§while§while repeats as long as the condition is true.§while powtarza, dopóki warunek jest prawdziwy.§int i = 0; while (i < 3) printf("%d\n", i++);§1
+do while§do while§The body runs at least once.§Ciało pętli wykona się przynajmniej raz.§int i = 9; do { printf("%d\n", i); } while (i < 3);§1
+for§for§for keeps start, condition and step in one line.§for ma start, warunek i krok w jednej linii.§for (int i = 1; i <= 3; i++) printf("%d\n", i);§1
+break and continue§break i continue§break leaves a loop, continue skips to the next turn.§break kończy pętlę, continue przechodzi do następnego obiegu.§for (int i = 0; i < 9; i++) { if (i == 1) continue; if (i == 4) break; printf("%d\n", i); }§1
+Nested loops§Pętle zagnieżdżone§A loop inside a loop works with rows and columns.§Pętla w pętli obsługuje wiersze i kolumny.§for (int y = 0; y < 3; y++) { for (int x = 0; x <= y; x++) putchar('*'); putchar('\n'); }§1
+Functions§Funkcje§A function is a named, reusable piece of code.§Funkcja to nazwany fragment kodu do wielokrotnego użycia.§!#include <stdio.h>\nvoid hi(void) { puts("hi"); }\nint main(void) { hi(); hi(); return 0; }§2
+Parameters and return§Parametry i zwracanie§Functions take arguments and can return a result.§Funkcje przyjmują argumenty i mogą zwracać wynik.§!#include <stdio.h>\nint add(int a, int b) { return a + b; }\nint main(void) { printf("%d\n", add(2, 3)); return 0; }§2
+Prototypes§Prototypy§A prototype declares a function before it is used.§Prototyp deklaruje funkcję przed jej użyciem.§!#include <stdio.h>\nint two(void);\nint main(void) { printf("%d\n", two()); return 0; }\nint two(void) { return 2; }§2
+Scope§Zasięg§A variable lives inside the block where it was declared.§Zmienna żyje w bloku, w którym ją zadeklarowano.§int a = 1; { int a = 2; printf("%d\n", a); } printf("%d\n", a);§2
+static variables§Zmienne static§A static local keeps its value between calls.§Lokalna zmienna static pamięta wartość między wywołaniami.§!#include <stdio.h>\nint next(void) { static int n; return ++n; }\nint main(void) { next(); printf("%d\n", next()); return 0; }§2
+Recursion§Rekurencja§A function may call itself. It needs a stop condition.§Funkcja może wywołać samą siebie. Potrzebuje warunku stopu.§!#include <stdio.h>\nint f(int n) { return n < 2 ? 1 : n * f(n - 1); }\nint main(void) { printf("%d\n", f(5)); return 0; }§2
+Arrays§Tablice§An array holds many values of one type. Indexes start at 0.§Tablica trzyma wiele wartości jednego typu. Indeksy od 0.§int a[3] = {5, 6, 7}; printf("%d\n", a[0]);§2
+Arrays and loops§Tablice i pętle§Walk an array with a loop and stay within its size.§Przechodź tablicę pętlą i nie wychodź poza rozmiar.§int a[] = {1, 2, 3}, s = 0; for (int i = 0; i < 3; i++) s += a[i]; printf("%d\n", s);§2
+2D arrays§Tablice 2D§A two-dimensional array is like a grid.§Tablica dwuwymiarowa przypomina siatkę.§int g[2][2] = {{1, 2}, {3, 4}}; printf("%d\n", g[1][0]);§2
+Strings§Napisy§A string is a char array ending with \0.§Napis to tablica char zakończona znakiem \0.§char s[] = "cat"; printf("%s %zu\n", s, sizeof s);§2
+String functions§Funkcje napisów§string.h has strlen, strcmp and more.§string.h zawiera strlen, strcmp i inne.§!#include <stdio.h>\n#include <string.h>\nint main(void) { printf("%zu\n", strlen("hello")); return 0; }§2
+Reading text§Czytanie tekstu§fgets reads a line without overflowing the buffer.§fgets czyta linię bez przepełnienia bufora.§char s[20]; if (fgets(s, sizeof s, stdin)) printf("%s", s);§2
+Addresses§Adresy§& gives the address of a variable.§& daje adres zmiennej.§int x = 1; printf("%p\n", (void *)&x);§3
+Pointers§Wskaźniki§A pointer stores an address. * reads the value there.§Wskaźnik przechowuje adres. * odczytuje wartość spod adresu.§int x = 5; int *p = &x; *p = 9; printf("%d\n", x);§3
+Pointers in functions§Wskaźniki w funkcjach§Pass an address so a function can change your variable.§Przekaż adres, by funkcja mogła zmienić zmienną.§!#include <stdio.h>\nvoid inc(int *p) { (*p)++; }\nint main(void) { int n = 1; inc(&n); printf("%d\n", n); return 0; }§3
+Pointer arithmetic§Arytmetyka wskaźników§p + 1 points to the next element of an array.§p + 1 wskazuje następny element tablicy.§int a[] = {10, 20}; int *p = a; printf("%d\n", *(p + 1));§3
+Structures§Struktury§struct groups related values.§struct grupuje powiązane wartości.§struct Point { int x, y; }; struct Point p = {2, 3}; printf("%d\n", p.y);§3
+typedef and enum§typedef i enum§typedef names a type, enum names numbers.§typedef nazywa typ, a enum nazywa liczby.§typedef enum { RED, GREEN } Color; Color c = GREEN; printf("%d\n", c);§3
+Dynamic memory§Pamięć dynamiczna§malloc reserves memory, free releases it. Check for NULL.§malloc rezerwuje pamięć, free ją zwalnia. Sprawdź NULL.§!#include <stdio.h>\n#include <stdlib.h>\nint main(void) { int *p = malloc(sizeof *p); if (!p) return 1; *p = 4; printf("%d\n", *p); free(p); return 0; }§3
+Files§Pliki§fopen opens a file, fclose closes it.§fopen otwiera plik, fclose go zamyka.§FILE *f = fopen("a.txt", "w"); if (f) { fputs("hi", f); fclose(f); puts("saved"); }§4
+Macros§Makra§#define replaces a name before compilation.§#define podmienia nazwę przed kompilacją.§!#include <stdio.h>\n#define SIZE 8\nint main(void) { printf("%d\n", SIZE); return 0; }§4
+Common mistakes§Częste błędy§Watch for = instead of ==, a missing ; and array indexes out of range.§Uważaj na = zamiast ==, brak ; i indeksy poza tablicą.§int x = 1; if (x == 1) puts("correct");§0
+Compiling steps§Etapy kompilacji§Preprocessing, compiling and linking turn code into a program.§Preprocesor, kompilacja i linkowanie tworzą program.§puts("compiled and linked");§4
+Integer limits§Zakresy liczb§limits.h tells the smallest and largest values.§limits.h podaje najmniejsze i największe wartości.§!#include <limits.h>\n#include <stdio.h>\nint main(void) { printf("%d\n", INT_MAX); return 0; }§0
+unsigned§unsigned§unsigned types hold no negative numbers. Print with %u.§Typy unsigned nie mają liczb ujemnych. Wypisuj przez %u.§unsigned u = 40; printf("%u\n", u);§0
+long long§long long§It holds very big integers. Print with %lld.§Przechowuje bardzo duże liczby. Wypisuj przez %lld.§long long n = 5000000000LL; printf("%lld\n", n);§0
+Fixed width types§Typy o stałym rozmiarze§stdint.h gives int8_t, uint32_t and others.§stdint.h daje int8_t, uint32_t i inne.§!#include <stdint.h>\n#include <stdio.h>\nint main(void) { uint8_t b = 200; printf("%d\n", b); return 0; }§0
+bool§bool§stdbool.h adds bool, true and false.§stdbool.h dodaje bool, true i false.§!#include <stdbool.h>\n#include <stdio.h>\nint main(void) { bool on = true; printf("%d\n", on); return 0; }§0
+Number bases§Systemy liczbowe§0x starts hexadecimal, a leading 0 starts octal.§0x oznacza szesnastkowy, a zero na początku ósemkowy.§printf("%d %d %X\n", 0x1F, 010, 255);§0
+Bitwise AND and OR§Bitowe AND i OR§& keeps common bits, | joins bits.§& zostawia wspólne bity, | łączy bity.§printf("%d %d\n", 6 & 3, 6 | 3);§1
+XOR and NOT§XOR i NOT§^ keeps differing bits, ~ flips all bits.§^ zostawia różne bity, ~ odwraca wszystkie.§printf("%d %d\n", 6 ^ 3, ~0);§1
+Bit shifts§Przesunięcia bitowe§<< and >> move bits left and right.§<< i >> przesuwają bity w lewo i prawo.§printf("%d %d\n", 1 << 4, 32 >> 2);§1
+Flags§Flagi§One bit can store one on or off setting.§Jeden bit może przechować jedno ustawienie.§unsigned f = 0; f |= 1u << 2; printf("%d\n", (f >> 2) & 1u);§1
+Compound assignment§Skrócone przypisanie§+= -= *= /= change a variable in place.§+= -= *= /= zmieniają zmienną w miejscu.§int n = 10; n += 5; n *= 2; printf("%d\n", n);§1
+Operator precedence§Kolejność operatorów§Parentheses make the order clear.§Nawiasy jasno ustalają kolejność.§printf("%d %d\n", 2 + 3 * 4, (2 + 3) * 4);§1
+Short circuit§Skrócone obliczanie§&& and || skip the right side when the result is known.§&& i || pomijają prawą stronę, gdy wynik jest znany.§int d = 0; if (d != 0 && 10 / d > 1) puts("yes"); else puts("safe");§1
+printf width§Szerokość w printf§%5d pads to five places, %-5s aligns left.§%5d dopełnia do pięciu miejsc, %-5s wyrównuje do lewej.§printf("[%5d][%-5s]\n", 42, "ab");§0
+getchar and putchar§getchar i putchar§They read and write single characters.§Czytają i wypisują pojedyncze znaki.§int c = getchar(); if (c != EOF) putchar(c);§0
+Character tests§Sprawdzanie znaków§ctype.h has isdigit, toupper and more.§ctype.h zawiera isdigit, toupper i inne.§!#include <ctype.h>\n#include <stdio.h>\nint main(void) { putchar(toupper('a')); return 0; }§2
+Text to number§Tekst na liczbę§strtol converts text and reports where it stopped.§strtol zamienia tekst i pokazuje, gdzie skończył.§!#include <stdio.h>\n#include <stdlib.h>\nint main(void) { printf("%ld\n", strtol("123", NULL, 10)); return 0; }§2
+snprintf§snprintf§It formats into a buffer without overflowing it.§Formatuje do bufora bez jego przepełnienia.§char s[8]; snprintf(s, sizeof s, "n=%d", 7); puts(s);§2
+Comparing strings§Porównywanie napisów§strcmp returns 0 when strings are equal.§strcmp zwraca 0, gdy napisy są równe.§!#include <stdio.h>\n#include <string.h>\nint main(void) { printf("%d\n", strcmp("a", "a") == 0); return 0; }§2
+Copying strings§Kopiowanie napisów§Make sure the target has room, including \0.§Cel musi mieć miejsce, także na \0.§!#include <stdio.h>\n#include <string.h>\nint main(void) { char d[8]; strncpy(d, "code", sizeof d - 1); d[7] = '\0'; puts(d); return 0; }§2
+Searching strings§Szukanie w napisach§strchr finds a character, strstr finds text.§strchr szuka znaku, a strstr tekstu.§!#include <stdio.h>\n#include <string.h>\nint main(void) { puts(strstr("hello", "ll")); return 0; }§2
+Array size§Rozmiar tablicy§sizeof a / sizeof a[0] counts elements of a real array.§sizeof a / sizeof a[0] liczy elementy prawdziwej tablicy.§int a[] = {1, 2, 3, 4}; printf("%zu\n", sizeof a / sizeof a[0]);§2
+Arrays in functions§Tablice w funkcjach§Pass the length too, because an array becomes a pointer.§Przekaż też długość, bo tablica staje się wskaźnikiem.§!#include <stdio.h>\nint sum(const int *a, int n) { int s = 0; while (n--) s += *a++; return s; }\nint main(void) { int a[] = {2, 3}; printf("%d\n", sum(a, 2)); return 0; }§2
+Linear search§Wyszukiwanie liniowe§Check items one by one.§Sprawdzaj elementy po kolei.§int a[] = {4, 8, 15}; for (int i = 0; i < 3; i++) if (a[i] == 8) printf("%d\n", i);§2
+Binary search§Wyszukiwanie binarne§Halve a sorted range until the value is found.§Dziel posortowany zakres na pół, aż znajdziesz.§int a[] = {1, 3, 5, 7, 9}, l = 0, r = 4; while (l <= r) { int m = (l + r) / 2; if (a[m] == 7) { printf("%d\n", m); break; } if (a[m] < 7) l = m + 1; else r = m - 1; }§2
+Bubble sort§Sortowanie bąbelkowe§Swap neighbours until the array is ordered.§Zamieniaj sąsiadów, aż tablica będzie uporządkowana.§int a[] = {3, 1, 2}; for (int i = 0; i < 2; i++) for (int j = 0; j < 2 - i; j++) if (a[j] > a[j + 1]) { int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; } printf("%d%d%d\n", a[0], a[1], a[2]);§2
+qsort§qsort§The library sorts with your comparison function.§Biblioteka sortuje według Twojej funkcji porównującej.§!#include <stdio.h>\n#include <stdlib.h>\nint cmp(const void *x, const void *y) { int a = *(const int *)x, b = *(const int *)y; return (a > b) - (a < b); }\nint main(void) { int a[] = {3, 1, 2}; qsort(a, 3, sizeof *a, cmp); printf("%d\n", a[0]); return 0; }§2
+NULL pointer§Wskaźnik NULL§NULL points nowhere. Never read through it.§NULL nie wskazuje nic. Nigdy z niego nie czytaj.§int *p = NULL; if (!p) puts("empty");§3
+const pointers§Wskaźniki const§const int * lets you read but not change the value.§const int * pozwala czytać, ale nie zmieniać wartości.§int x = 3; const int *p = &x; printf("%d\n", *p);§3
+Pointer to pointer§Wskaźnik na wskaźnik§** stores the address of a pointer.§** przechowuje adres wskaźnika.§int x = 8, *p = &x, **pp = &p; printf("%d\n", **pp);§3
+Function pointers§Wskaźniki na funkcje§A pointer can store a function and call it.§Wskaźnik może przechować funkcję i ją wywołać.§!#include <stdio.h>\nint dbl(int n) { return n * 2; }\nint main(void) { int (*f)(int) = dbl; printf("%d\n", f(4)); return 0; }§3
+Array of strings§Tablica napisów§An array of pointers can list many words.§Tablica wskaźników może trzymać wiele słów.§const char *w[] = {"red", "blue"}; puts(w[1]);§3
+calloc§calloc§calloc reserves memory filled with zeros.§calloc rezerwuje pamięć wypełnioną zerami.§!#include <stdio.h>\n#include <stdlib.h>\nint main(void) { int *a = calloc(3, sizeof *a); if (!a) return 1; printf("%d\n", a[2]); free(a); return 0; }§3
+realloc§realloc§realloc resizes memory. Keep the old pointer until it succeeds.§realloc zmienia rozmiar. Trzymaj stary wskaźnik do czasu sukcesu.§!#include <stdlib.h>\nint main(void) { int *a = malloc(sizeof *a); int *b = realloc(a, 4 * sizeof *a); free(b ? b : a); return 0; }§3
+Memory leaks§Wycieki pamięci§Every successful malloc needs one free.§Każdy udany malloc potrzebuje jednego free.§!#include <stdlib.h>\nint main(void) { char *p = malloc(10); free(p); p = NULL; return 0; }§3
+memcpy and memset§memcpy i memset§They copy or fill raw memory.§Kopiują lub wypełniają pamięć.§!#include <stdio.h>\n#include <string.h>\nint main(void) { char s[4]; memset(s, 'x', 3); s[3] = '\0'; puts(s); return 0; }§3
+Pointers to structs§Wskaźniki na struktury§Use -> to reach a field through a pointer.§Użyj ->, by sięgnąć do pola przez wskaźnik.§struct P { int age; } p = {30}, *q = &p; printf("%d\n", q->age);§3
+union§union§All members of a union share the same memory.§Wszystkie pola unii dzielą tę samą pamięć.§union U { int i; float f; } u; u.i = 5; printf("%d\n", u.i);§3
+Linked list§Lista powiązana§Each node points to the next one.§Każdy węzeł wskazuje następny.§struct N { int v; struct N *next; }; struct N b = {2, NULL}, a = {1, &b}; for (struct N *p = &a; p; p = p->next) printf("%d\n", p->v);§3
+Stack§Stos§The last value pushed is the first one popped.§Ostatni włożony element wychodzi pierwszy.§int s[10], top = 0; s[top++] = 1; s[top++] = 2; printf("%d\n", s[--top]);§3
+Queue§Kolejka§The first value added is the first one taken.§Pierwszy dodany element wychodzi pierwszy.§int q[10], head = 0, tail = 0; q[tail++] = 1; q[tail++] = 2; printf("%d\n", q[head++]);§3
+Reading files§Czytanie plików§Read lines with fgets until it returns NULL.§Czytaj linie przez fgets, aż zwróci NULL.§FILE *f = fopen("a.txt", "w+"); if (f) { fputs("one\ntwo\n", f); rewind(f); char s[16]; while (fgets(s, sizeof s, f)) printf("%s", s); fclose(f); }§4
+Binary files§Pliki binarne§fwrite and fread move raw bytes.§fwrite i fread przenoszą surowe bajty.§FILE *f = fopen("b.bin", "wb+"); if (f) { int x = 9, y = 0; fwrite(&x, sizeof x, 1, f); rewind(f); if (fread(&y, sizeof y, 1, f) == 1) printf("%d\n", y); fclose(f); }§4
+Conditional compilation§Kompilacja warunkowa§#ifdef includes code only when a macro exists.§#ifdef dołącza kod tylko, gdy makro istnieje.§!#include <stdio.h>\n#define DEBUG\n#ifdef DEBUG\n#define MSG "debug"\n#else\n#define MSG "release"\n#endif\nint main(void) { puts(MSG); return 0; }§4
+Macro functions§Makra z parametrami§Wrap macro arguments in parentheses.§Otaczaj argumenty makra nawiasami.§!#include <stdio.h>\n#define SQ(x) ((x) * (x))\nint main(void) { printf("%d\n", SQ(1 + 2)); return 0; }§4
+assert§assert§assert stops the program when a condition is false.§assert zatrzymuje program, gdy warunek jest fałszywy.§!#include <assert.h>\n#include <stdio.h>\nint main(void) { assert(2 + 2 == 4); puts("passed"); return 0; }§4
+Prefix and postfix§Przedrostek i przyrostek§++i changes first, i++ gives the old value first.§++i najpierw zmienia, a i++ najpierw daje starą wartość.§int i = 1; printf("%d ", i++); printf("%d\n", ++i);§1
+perror§perror§perror prints why a library call failed.§perror wypisuje, dlaczego funkcja biblioteczna zawiodła.§if (!fopen("missing", "r")) perror("fopen");§4
+Next steps§Co dalej§Write small programs often and read compiler messages carefully.§Pisz często małe programy i uważnie czytaj komunikaty.§puts("Keep coding!");§4

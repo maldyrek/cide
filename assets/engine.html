@@ -1,0 +1,62 @@
+<script>
+  const cc = new Worker("cc-worker.js", { type: "module" }),
+    jobs = {};
+  let id = 0,
+    runner,
+    killer,
+    buf = "";
+  window.req = (m) => {
+    m.id = ++id;
+    jobs[id] = m;
+    cc.postMessage(m);
+  };
+  window.stop = (why) => {
+    if (!runner) return;
+    runner.terminate();
+    runner = null;
+    clearTimeout(killer);
+    N.out(buf + "\n[" + (why || "stopped") + "]");
+  };
+  cc.onerror = (e) => N.out("Compiler failed: " + e.message);
+  cc.onmessage = (e) => {
+    const r = e.data;
+    if (r.ready) return N.ready();
+    const m = jobs[r.id];
+    delete jobs[r.id];
+    if (m.type == "lint")
+      N.lint(
+        m.v,
+        JSON.stringify(
+          [...r.out.matchAll(/^main\.cp*:(\d+):(\d+): (?:fatal )?(error|warning): (.*)$/gm)].map(
+            (x) => [+x[1], +x[2], x[3], x[4]],
+          ),
+        ),
+      );
+    else if (m.type == "complete") {
+      const l = [],
+        seen = {};
+      for (const x of r.out.matchAll(/^COMPLETION: (?!Pattern)(\S+)(?: : (.*))?$/gm)) {
+        const n = x[1];
+        if (seen[n] || !n.startsWith(m.prefix) || (n[0] == "_" && m.prefix[0] != "_")) continue;
+        seen[n] = 1;
+        l.push([n, (x[2] || n).replace(/\[#(.*?)#\]/g, "$1 ").replace(/<#|#>|\{#|#\}/g, "")]);
+        if (l.length > 29) break;
+      }
+      N.hints(m.v, JSON.stringify(l));
+    } else if (r.sketch)
+      N.out("Board sketch: type-checked only.\n" + (r.out || "No errors found."));
+    else if (!r.wasm) N.out(r.out);
+    else {
+      stop();
+      buf = r.out;
+      runner = new Worker("run-worker.js", { type: "module" });
+      runner.onmessage = (e) => {
+        if (e.data.done) return stop(e.data.done);
+        buf += e.data.text;
+        N.out(buf);
+      };
+      runner.postMessage({ wasm: r.wasm, stdin: m.stdin });
+      killer = setTimeout(() => stop("time limit " + m.limit + " s"), m.limit * 1000);
+    }
+  };
+</script>

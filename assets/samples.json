@@ -1,0 +1,122 @@
+{
+  "C Basics (Nokia Style)": {
+    "Phone menu": [
+      "main.c",
+      "#include <stdio.h>\n\nint main(void) {\n    int k = 0;\n    puts(\"== NOKIA ==\\n1 Messages\\n2 Games\\n3 Settings\");\n    if (scanf(\"%d\", &k) != 1) k = 0;\n    switch (k) {\n        case 1: puts(\"Inbox empty\"); break;\n        case 2: puts(\"Snake II\"); break;\n        default: puts(\"Settings\");\n    }\n    return 0;\n}\n"
+    ],
+    "Snake frame": [
+      "main.c",
+      "#include <stdio.h>\n\nint main(void) {\n    for (int y = 0; y < 6; y++) {\n        for (int x = 0; x < 16; x++)\n            putchar(y == 0 || y == 5 || x == 0 || x == 15 ? '#' : (y == 2 && x > 2 && x < 8 ? 'o' : ' '));\n        putchar('\\n');\n    }\n    return 0;\n}\n"
+    ],
+    "Arrays and pointers": [
+      "main.c",
+      "#include <stdio.h>\n\nint main(void) {\n    int a[] = {3, 1, 4};\n    for (int *p = a; p < a + 3; p++) printf(\"%d \", *p);\n    return 0;\n}\n"
+    ]
+  },
+  "Linux System": {
+    "File write and read": [
+      "main.c",
+      "#include <stdio.h>\n\nint main(void) {\n    char s[32];\n    FILE *f = fopen(\"note.txt\", \"w+\");\n    if (!f) { perror(\"fopen\"); return 1; }\n    fputs(\"hello file\", f);\n    rewind(f);\n    if (fgets(s, sizeof s, f)) puts(s);\n    fclose(f);\n    return 0;\n}\n"
+    ],
+    "errno": [
+      "main.c",
+      "#include <errno.h>\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    if (!fopen(\"missing\", \"r\")) printf(\"%d: %s\\n\", errno, strerror(errno));\n    return 0;\n}\n"
+    ],
+    "Time": [
+      "main.c",
+      "#include <stdio.h>\n#include <time.h>\n\nint main(void) {\n    time_t t = time(NULL);\n    printf(\"%s\", ctime(&t));\n    return 0;\n}\n"
+    ]
+  },
+  "ESP32-S3 N16R8": {
+    "ESP32-S3: RGB LED": [
+      "sketch.cpp",
+      "void setup() {\n  \n}\n\nvoid loop() {\n  neopixelWrite(48, 40, 0, 60);  // check your board RGB pin\n  delay(500);\n  neopixelWrite(48, 0, 0, 0);\n  delay(500);\n}\n"
+    ],
+    "ESP32-S3: PSRAM check": [
+      "sketch.cpp",
+      "void setup() {\n  Serial.begin(115200);\n  Serial.println(ESP.getPsramSize());  // enable OPI PSRAM\n}\n\nvoid loop() {\n  delay(1000);\n}\n"
+    ],
+    "ESP32-S3: WiFi scan": [
+      "sketch.cpp",
+      "#include <WiFi.h>\n\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.mode(WIFI_STA);\n}\n\nvoid loop() {\n  int n = WiFi.scanNetworks();\n  for (int i = 0; i < n; i++) Serial.println(WiFi.SSID(i));\n  delay(5000);\n}\n"
+    ],
+    "Flash and PSRAM size": [
+      "sketch.cpp",
+      "void setup() {\n  Serial.begin(115200);\n  Serial.println(ESP.getFlashChipSize());  // 16 MB\n  Serial.println(ESP.getPsramSize());      // 8 MB, OPI PSRAM\n}\n\nvoid loop() {\n  delay(1000);\n}\n"
+    ]
+  },
+  "Arduino Uno R3 / R4": {
+    "Uno R3 / R4: blink": [
+      "sketch.cpp",
+      "void setup() {\n  pinMode(LED_BUILTIN, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(LED_BUILTIN, HIGH);\n  delay(500);\n  digitalWrite(LED_BUILTIN, LOW);\n  delay(500);\n}\n"
+    ],
+    "Uno R3 / R4: analog serial": [
+      "sketch.cpp",
+      "void setup() {\n  Serial.begin(115200);\n}\n\nvoid loop() {\n  Serial.println(analogRead(A0));\n  delay(200);\n}\n"
+    ],
+    "Uno R4 WiFi: LED matrix": [
+      "sketch.cpp",
+      "#include \"Arduino_LED_Matrix.h\"\nArduinoLEDMatrix matrix;\n\nvoid setup() {\n  matrix.begin();\n  matrix.loadFrame(LEDMATRIX_HEART_BIG);\n}\n\nvoid loop() {\n  \n}\n"
+    ]
+  },
+  "Raspberry Pi Pico 2 W": {
+    "Pico 2 W: blink": [
+      "sketch.cpp",
+      "void setup() {\n  pinMode(LED_BUILTIN, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(LED_BUILTIN, HIGH);\n  delay(500);\n  digitalWrite(LED_BUILTIN, LOW);\n  delay(500);\n}\n"
+    ],
+    "Pico 2 W: WiFi": [
+      "sketch.cpp",
+      "#include <WiFi.h>\n\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.begin(\"SSID\", \"PASSWORD\");\n  while (WiFi.status() != WL_CONNECTED) delay(250);\n  Serial.println(WiFi.localIP());\n}\n\nvoid loop() {\n  \n}\n"
+    ]
+  },
+  "C++ and other modules": {
+    "Console I/O": [
+      "main.cpp",
+      "#include <iostream>\nusing namespace std;\nint main() {\n    int n;\n    cin >> n;\n    cout << n << endl;\n    return 0;\n}\n"
+    ],
+    "C stdio": [
+      "main.cpp",
+      "#include <stdio.h>\nint main() {\n    printf(\"Hello\\n\");\n    return 0;\n}\n"
+    ],
+    "Math": [
+      "main.cpp",
+      "#include <cmath>\n#include <iostream>\nint main() {\n    std::cout << sqrt(2.0);\n    return 0;\n}\n"
+    ],
+    "C strings": [
+      "main.cpp",
+      "#include <cstring>\n#include <stdio.h>\nint main() {\n    char s[] = \"cide\";\n    printf(\"%d\", (int)strlen(s));\n    return 0;\n}\n"
+    ],
+    "Vector": [
+      "main.cpp",
+      "#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> v = {1, 2, 3};\n    for (int x : v) std::cout << x;\n    return 0;\n}\n"
+    ],
+    "Map": [
+      "main.cpp",
+      "#include <map>\n#include <string>\nint main() {\n    std::map<std::string, int> m;\n    m[\"a\"] = 1;\n    return 0;\n}\n"
+    ],
+    "Algorithm": [
+      "main.cpp",
+      "#include <algorithm>\nint main() {\n    int a[] = {3, 1, 2};\n    std::sort(a, a + 3);\n    return 0;\n}\n"
+    ],
+    "File I/O": [
+      "main.cpp",
+      "#include <fstream>\nint main() {\n    std::ofstream f(\"data.txt\");\n    f << \"hi\";\n    return 0;\n}\n"
+    ],
+    "Class": [
+      "main.cpp",
+      "class Counter {\n    int n = 0;\npublic:\n    void add() { n++; }\n    int get() const { return n; }\n};\n"
+    ],
+    "Smart pointer": [
+      "main.cpp",
+      "#include <memory>\nint main() {\n    auto p = std::make_unique<int>(5);\n    return 0;\n}\n"
+    ],
+    "Thread": [
+      "main.cpp",
+      "#include <thread>\nint main() {\n    std::thread t([] {});\n    t.join();\n    return 0;\n}\n"
+    ],
+    "I2C scanner": [
+      "main.cpp",
+      "#include <Wire.h>\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin();\n}\n\nvoid loop() {\n  for (byte a = 1; a < 127; a++) {\n    Wire.beginTransmission(a);\n    if (Wire.endTransmission() == 0) Serial.println(a, HEX);\n  }\n  delay(3000);\n}\n"
+    ]
+  }
+}
