@@ -25,4 +25,6 @@
 (MIT), Tux by Larry Ewing (**[Mail]lewing@isc.tamu.edu**) and The GIMP.
 The signing key is not part of this package.
 
+[![Download C IDE (C++/C IDE Editor)](https://a.fsdn.com/con/app/sf-download-button)](https://sourceforge.net/projects/c-ide/files/latest/download)
+
 **© 2027 MacroMag OS**
