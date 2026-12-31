@@ -1,0 +1,20 @@
+package com.example.myapp;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.Toast;
+
+public class MainActivity extends Activity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        Button button = new Button(this);
+        button.setText("Click Me");
+        button.setOnClickListener(v -> {
+            String message = "Hello Android!";
+            Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+        });
+        setContentView(button);
+    }
+}
